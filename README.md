@@ -1,227 +1,274 @@
-# 📝 TodoApp-PIAIC
+# ✅ Todo Full-Stack Web Application
 
-A full-stack Todo application built with Next.js, FastAPI, and Better Auth for JWT authentication.
+A modern, professional Todo application built with Next.js 16+, FastAPI, and Better Auth.
+
+[![Tech Stack](https://img.shields.io/badge/Tech-Next.js%20|%20FastAPI%20|%20PostgreSQL-blue)](https://github.com/Muzamilshah11/TodoApp-PIAIC)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+---
+
+## 🚀 Live Demo
+
+- **Frontend:** [https://todoapp-frontend-xxx.vercel.app](https://todoapp-frontend-xxx.vercel.app) *(Update after deployment)*
+- **Backend API:** [https://todoapp-backend-xxx.onrender.com](https://todoapp-backend-xxx.onrender.com) *(Update after deployment)*
+- **API Docs:** [https://todoapp-backend-xxx.onrender.com/docs](https://todoapp-backend-xxx.onrender.com/docs)
+
+---
+
+## 📸 Screenshots
+
+*(Add screenshots here after deployment)*
+
+---
 
 ## ✨ Features
 
-- ✅ Create, read, update, and delete tasks
-- ✅ Toggle task completion status
-- ✅ Secure authentication with Better Auth + JWT
-- ✅ Row-level security - users only see their own tasks
-- ✅ Responsive design with Tailwind CSS
-- ✅ Real-time updates
+### Core Features
+- ✅ **User Authentication** - Sign up/Login with Better Auth + JWT
+- ✅ **Create Tasks** - Add new todos with title and description
+- ✅ **Read Tasks** - View all your tasks in a beautiful interface
+- ✅ **Update Tasks** - Edit task details anytime
+- ✅ **Delete Tasks** - Remove completed or unwanted tasks
+- ✅ **Toggle Completion** - Mark tasks as done/undone with one click
+- ✅ **User Isolation** - Each user only sees their own tasks
 
-## 🛠️ Technology Stack
+### Technical Features
+- 🔐 **JWT Authentication** - Secure stateless auth with Bearer tokens
+- 🎨 **Responsive UI** - Works on mobile, tablet, and desktop
+- ⚡ **FastAPI Backend** - High-performance Python API
+- 🗄️ **PostgreSQL Database** - Reliable data persistence with Neon
+- 🔄 **Real-time Updates** - Instant UI updates on actions
+- 🛡️ **CORS Protected** - Secure cross-origin requests
 
-### Frontend
-- **Framework:** Next.js 16+ with App Router
-- **Language:** TypeScript
-- **Styling:** Tailwind CSS
-- **Authentication:** Better Auth with JWT
+---
 
-### Backend
-- **Framework:** FastAPI
-- **Language:** Python 3.11+
-- **ORM:** SQLModel
-- **Database:** PostgreSQL (Neon Serverless)
+## 🛠️ Tech Stack
 
-## 🚀 Quick Start
+| Layer | Technology |
+|-------|------------|
+| **Frontend** | Next.js 16+ (App Router), TypeScript, Tailwind CSS |
+| **Backend** | Python FastAPI, SQLModel |
+| **Database** | Neon Serverless PostgreSQL |
+| **Authentication** | Better Auth with JWT |
+| **Deployment** | Vercel (Frontend), Render (Backend) |
 
-### Prerequisites
-- Node.js 18+
-- Python 3.11+
-- Docker (optional but recommended)
-
-### Using Docker Compose (Easiest)
-
-```bash
-# Clone and navigate to the project
-git clone <your-repo-url>
-cd TodoApp-PIAIC
-
-# Start all services
-docker-compose up -d
-
-# Access the application
-# Frontend: http://localhost:3000
-# API: http://localhost:8000
-# API Documentation: http://localhost:8000/docs
-```
-
-### Manual Setup
-
-#### 1. Backend Setup
-
-```bash
-cd backend
-
-# Create virtual environment
-python -m venv venv
-
-# Activate (choose your OS)
-# Windows:
-venv\Scripts\activate
-# macOS/Linux:
-source venv/bin/activate
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Configure environment
-# Copy .env.example to .env and add your database URL
-cp .env.example .env
-
-# Start the server
-python main.py
-```
-
-#### 2. Frontend Setup
-
-```bash
-cd frontend
-
-# Install dependencies
-npm install
-
-# Configure environment
-# Copy .env.example to .env.local and add your backend URL
-echo "NEXT_PUBLIC_API_URL=http://localhost:8000" > .env.local
-
-# Start the development server
-npm run dev
-```
-
-## 📚 API Documentation
-
-Once the backend is running, visit:
-- **Swagger UI:** http://localhost:8000/docs
-- **ReDoc:** http://localhost:8000/redoc
-
-### Authentication
-
-All task endpoints require JWT authentication. Include the token in the `Authorization` header:
-
-```
-Authorization: Bearer <your-jwt-token>
-```
-
-### Endpoints
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| `GET` | `/api/tasks` | List all tasks for current user |
-| `POST` | `/api/tasks` | Create a new task |
-| `GET` | `/api/tasks/{id}` | Get specific task details |
-| `PUT` | `/api/tasks/{id}` | Update a task |
-| `DELETE` | `/api/tasks/{id}` | Delete a task |
-| `PATCH` | `/api/tasks/{id}/complete` | Toggle completion status |
-
-## 🔐 Environment Variables
-
-### Backend (.env)
-
-| Variable | Description |
-|----------|-------------|
-| `DATABASE_URL` | PostgreSQL connection string |
-| `JWT_SECRET_KEY` | Secret key for JWT signing |
-| `JWT_ALGORITHM` | JWT algorithm (default: HS256) |
-| `FRONTEND_URL` | Frontend URL for CORS |
-| `BETTER_AUTH_SECRET` | Shared secret with Better Auth |
-
-### Frontend (.env.local)
-
-| Variable | Description |
-|----------|-------------|
-| `NEXT_PUBLIC_API_URL` | Backend API URL |
-| `BETTER_AUTH_SECRET` | Must match backend secret |
+---
 
 ## 📁 Project Structure
 
 ```
 TodoApp-PIAIC/
-├── specs/                 # Spec-driven documentation
-│   ├── features/         # Feature requirements
-│   ├── api/              # API specifications
-│   ├── database/         # Database schema
-│   └── ui/               # UI component specs
-├── backend/              # FastAPI application
-│   ├── routes/           # API route handlers
-│   ├── models.py         # SQLModel schemas
-│   ├── auth_middleware.py # JWT middleware
-│   └── ...
-├── frontend/             # Next.js application
+├── 📁 frontend/                 # Next.js Frontend
 │   ├── src/
-│   │   ├── app/          # Pages (login, register, home)
-│   │   ├── components/   # React components
-│   │   └── lib/          # Utilities, API, auth
-│   └── ...
-├── docker-compose.yml    # Development environment
-├── render.yaml          # Render deployment config
-└── vercel.json          # Vercel deployment config
+│   │   ├── app/                # Next.js pages (login, register, dashboard)
+│   │   ├── components/         # React components (TaskForm, TaskItem, TaskList)
+│   │   └── lib/                # API client, Auth context, Better Auth config
+│   ├── package.json            # Node dependencies
+│   └── next.config.js          # Next.js configuration
+├── 📁 backend/                 # FastAPI Backend
+│   ├── routes/
+│   │   ├── auth.py             # Auth endpoints
+│   │   └── tasks.py            # Task CRUD endpoints
+│   ├── models.py               # SQLModel database models
+│   ├── auth_middleware.py      # JWT validation
+│   ├── db.py                   # Database connection
+│   ├── main.py                 # FastAPI application
+│   └── requirements.txt        # Python dependencies
+├── 📁 specs/                   # Project specifications
+│   ├── features/               # Feature requirements
+│   ├── api/                    # API documentation
+│   ├── database/               # Schema definitions
+│   └── ui/                     # UI specifications
+├── 📁 .spec-kit/               # Spec-Kit configuration
+├── docker-compose.yml          # Local development setup
+├── render.yaml                 # Render deployment config
+└── README.md                   # This file
 ```
 
-## 🚢 Deployment
+---
 
-### Backend on Render
+## 🚀 Quick Start
 
-1. Push code to GitHub
-2. In Render Dashboard, click "New Web Service"
-3. Connect your GitHub repo
-4. Configure:
-   - Build Command: `pip install -r requirements.txt`
-   - Start Command: `gunicorn -w 4 -k uvicorn.workers.UvicornWorker main:app`
-5. Add environment variables from `.env.example`
-6. Create a PostgreSQL database and link it
+### Prerequisites
+- Node.js 18+ 
+- Python 3.11+
+- PostgreSQL (or use Neon free tier)
 
-### Frontend on Vercel
+### Local Development
 
-1. Push code to GitHub
-2. In Vercel, import the project
-3. Configure:
-   - Framework: Next.js
-   - Root Directory: `frontend`
-4. Add environment variables
-5. Deploy!
-
-## 🧪 Development
-
-### Running Tests
-
-Backend:
 ```bash
+# 1. Clone repository
+git clone https://github.com/Muzamilshah11/TodoApp-PIAIC.git
+cd TodoApp-PIAIC
+
+# 2. Setup Backend
+cd backend
+python -m venv venv
+source venv/bin/activate  # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+
+# 3. Setup Environment
+cp .env.example .env
+# Edit .env with your Neon PostgreSQL URL and JWT secrets
+
+# 4. Run Backend
+uvicorn main:app --reload --port 8000
+
+# 5. Setup Frontend (new terminal)
+cd frontend
+npm install
+
+# 6. Setup Environment
+cp .env.example .env.local
+
+# 7. Run Frontend
+npm run dev
+```
+
+**Access the app:**
+- Frontend: http://localhost:3000
+- Backend API: http://localhost:8000
+- API Docs: http://localhost:8000/docs
+
+---
+
+## 🐳 Docker Compose (Easy Setup)
+
+```bash
+# Start everything with one command
+docker-compose up -d
+
+# Access:
+# Frontend: http://localhost:3000
+# API: http://localhost:8000
+```
+
+---
+
+## 📦 Deployment Guide
+
+### Backend (Render)
+
+1. Go to [https://render.com](https://render.com)
+2. Click **New +** → **Web Service**
+3. Connect your GitHub repository
+4. Configure:
+   - **Name:** `todoapp-backend`
+   - **Runtime:** Python 3
+   - **Root Directory:** `backend`
+   - **Build Command:** `pip install -r requirements.txt`
+   - **Start Command:** `gunicorn -w 4 -k uvicorn.workers.UvicornWorker main:app`
+5. Add Environment Variables:
+   ```env
+   DATABASE_URL=your-neon-postgresql-url
+   JWT_SECRET_KEY=your-secret-key
+   BETTER_AUTH_SECRET=your-auth-secret
+   FRONTEND_URL=https://your-frontend-url.vercel.app
+   ```
+6. Click **Create Web Service**
+
+### Frontend (Vercel)
+
+1. Go to [https://vercel.com/new](https://vercel.com/new)
+2. Import your GitHub repository
+3. Configure:
+   - **Root Directory:** `frontend`
+   - **Framework:** Next.js
+4. Add Environment Variables:
+   ```env
+   NEXT_PUBLIC_API_URL=https://your-backend.onrender.com
+   BETTER_AUTH_SECRET=your-auth-secret
+   ```
+5. Click **Deploy**
+
+---
+
+## 🔐 Authentication Flow
+
+```
+User Login → Better Auth Issues JWT → Frontend Sends JWT in Header
+         ↓                                                     ↓
+    Backend Verifies JWT → Extracts User ID → Returns User's Data Only
+```
+
+**Security Features:**
+- Bearer token authentication
+- JWT expiration (7 days default)
+- Row-level security - users cannot access others' data
+- CORS protection for cross-origin requests
+
+---
+
+## 📝 API Endpoints
+
+### Authentication
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/auth/login` | User login |
+| POST | `/api/auth/register` | User registration |
+| GET | `/api/auth/me` | Get current user |
+
+### Tasks
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/{user_id}/tasks` | List all tasks |
+| POST | `/api/{user_id}/tasks` | Create new task |
+| GET | `/api/{user_id}/tasks/{id}` | Get task details |
+| PUT | `/api/{user_id}/tasks/{id}` | Update task |
+| DELETE | `/api/{user_id}/tasks/{id}` | Delete task |
+| PATCH | `/api/{user_id}/tasks/{id}/complete` | Toggle completion |
+
+**Auth Header Required:**
+```
+Authorization: Bearer <jwt_token>
+```
+
+---
+
+## 🧪 Testing
+
+```bash
+# Backend tests
 cd backend
 pytest
-```
 
-Frontend:
-```bash
+# Frontend tests
 cd frontend
 npm test
 ```
 
-### Database Migrations
-
-Tables are auto-created on startup. For production, consider using Alembic.
+---
 
 ## 🤝 Contributing
 
 1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/my-feature`
-3. Commit changes: `git commit -am 'Add some feature'`
-4. Push to branch: `git push origin feature/my-feature`
-5. Submit a pull request
-
-## 📝 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## 🙏 Acknowledgments
-
-- Better Auth - Authentication made simple
-- FastAPI - Modern, fast web framework
-- Next.js - The React Framework for the Web
-- Tailwind CSS - Utility-first CSS framework
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
 ---
 
-Built with ❤️ for PIAIC
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+---
+
+## 👤 Author
+
+**Muzamil Shah**
+- GitHub: [@Muzamilshah11](https://github.com/Muzamilshah11)
+- Project: [TodoApp-PIAIC](https://github.com/Muzamilshah11/TodoApp-PIAIC)
+
+---
+
+## 🙏 Acknowledgments
+
+- PIAIC for the Hackathon II project
+- Spec-Kit for spec-driven development
+- Better Auth for authentication
+
+---
+
+**⭐ Star this repo if you found it helpful!**

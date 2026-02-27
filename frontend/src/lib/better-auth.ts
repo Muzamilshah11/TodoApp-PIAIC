@@ -33,8 +33,8 @@ export interface Session {
 export async function getToken(): Promise<string | null> {
   try {
     const session = await getSession();
-    if (session?.data?.session?.token) {
-      return session.data.session.token;
+    if (session?.data?.session?) {
+      return session.data.session.id;
     }
     // Try to get from cookie or local storage fallback
     if (typeof window !== 'undefined') {

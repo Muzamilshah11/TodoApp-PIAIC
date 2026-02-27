@@ -80,7 +80,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const result = await signUp.email({ 
         email, 
         password,
-        name,
+        name: name ?? "",
       });
       if (result.error) {
         throw new Error(result.error.message || 'Registration failed');
